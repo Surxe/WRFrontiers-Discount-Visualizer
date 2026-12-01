@@ -586,6 +586,7 @@
     },
     "OBJID_Module::DA_Module_Ability_Spotlight.1": {
       "weeks": [
+        "2026-12-01",
         "2026-11-10",
         "2026-11-03",
         "2026-10-13",
@@ -618,6 +619,7 @@
     },
     "OBJID_Module::DA_Module_Ability_BlockingField.1": {
       "weeks": [
+        "2026-12-01",
         "2026-11-17",
         "2026-10-27",
         "2026-10-20",
@@ -648,7 +650,7 @@
         "relic-tyr",
         "siren"
       ],
-      "avg_weeks_between_discounts": 3.7
+      "avg_weeks_between_discounts": 3.6
     },
     "OBJID_Module::DA_Module_Ability_MineField.1": {
       "weeks": [
@@ -921,6 +923,7 @@
     },
     "OBJID_Module::DA_Module_Weapon_Punisher.0": {
       "weeks": [
+        "2026-12-01",
         "2026-11-24",
         "2026-08-25",
         "2026-06-02",
@@ -934,7 +937,7 @@
         "cerberus",
         "lancelot"
       ],
-      "avg_weeks_between_discounts": 10.1
+      "avg_weeks_between_discounts": 9.0
     },
     "OBJID_Module::DA_Module_Weapon_Scourge.0": {
       "weeks": [
@@ -981,6 +984,7 @@
     },
     "OBJID_Module::DA_Module_Ability_SpeedBoost.1": {
       "weeks": [
+        "2026-12-01",
         "2026-09-29",
         "2026-09-08",
         "2026-08-25",
@@ -1003,7 +1007,7 @@
         "ravana",
         "relic-lancelot"
       ],
-      "avg_weeks_between_discounts": 4.5
+      "avg_weeks_between_discounts": 4.8
     },
     "OBJID_Module::DA_Module_Ability_CounterAttack.1": {
       "weeks": [
@@ -1105,6 +1109,7 @@
     },
     "OBJID_Module::DA_Module_Ability_RegenerationFull.1": {
       "weeks": [
+        "2026-12-01",
         "2026-11-24",
         "2026-11-17",
         "2026-09-29",
@@ -1130,7 +1135,7 @@
         "mercury",
         "ravana"
       ],
-      "avg_weeks_between_discounts": 4.4
+      "avg_weeks_between_discounts": 4.2
     },
     "OBJID_Module::DA_Module_Ability_GhostTurret.1": {
       "weeks": [
@@ -1885,6 +1890,7 @@
     },
     "OBJID_Module::DA_Module_Ability_InfiniteAmmo.1": {
       "weeks": [
+        "2026-12-01",
         "2026-11-03",
         "2026-08-18",
         "2026-08-04",
@@ -1903,7 +1909,7 @@
         "raven",
         "relic-bulgasari"
       ],
-      "avg_weeks_between_discounts": 5.6
+      "avg_weeks_between_discounts": 5.5
     },
     "OBJID_Module::DA_Module_ChassisHarpy.2": {
       "weeks": [
@@ -2458,6 +2464,7 @@
     },
     "OBJID_Module::DA_Module_Ability_ArmorShield.1": {
       "weeks": [
+        "2026-12-01",
         "2026-11-17",
         "2026-11-03",
         "2026-09-01",
@@ -2478,7 +2485,7 @@
         "hitcher",
         "relic-bulgasari"
       ],
-      "avg_weeks_between_discounts": 4.8
+      "avg_weeks_between_discounts": 4.5
     },
     "OBJID_Module::DA_Module_Weapon_Orkan.0": {
       "weeks": [
