@@ -4,7 +4,7 @@ import unittest
 
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src', 'backend'))
 
-from announcement import announcement_to_items, parse_announcement
+from announcement import announcement_to_items, missing_categories, parse_announcement
 
 
 LEAD = "This week, the Tortuga engineers invite Pilots to take a closer look at the following builds:"
@@ -45,6 +45,17 @@ class TestAnnouncement(unittest.TestCase):
         )
         self.assertEqual(announcement_to_items(text), EXPECTED)
 
+    def test_plural_label_with_colon_inside_bold(self):
+        # Discord event 1577329263928148040 (2026-12-01) used "**Gears:**".
+        text = (
+            f"{LEAD}\n\n"
+            "**War Robot Modules:** Heike, Orochi, Varangian\n\n"
+            "**Weapons:** Thunder, Zeus, **Orkan**, Apollo\n\n"
+            "**Gears:** Blast Wave, Recon Mode, Fuel Burn, Flashbang, Ghost Turret, Gamma Beam"
+        )
+        self.assertEqual(announcement_to_items(text), EXPECTED)
+        self.assertIn("Gear", parse_announcement(text))
+
     def test_trailing_line_dropped(self):
         text = f"{BODY}\n\nSee you on the battlefield, Pilots!"
         self.assertEqual(announcement_to_items(text), EXPECTED)
@@ -52,6 +63,11 @@ class TestAnnouncement(unittest.TestCase):
     def test_missing_category_is_fine(self):
         cats = parse_announcement("Weapons: Thunder, Zeus\nGear: Flashbang")
         self.assertEqual(cats, {"Weapons": ["Thunder", "Zeus"], "Gear": ["Flashbang"]})
+
+    def test_missing_categories(self):
+        self.assertEqual(missing_categories(parse_announcement(BODY)), [])
+        cats = parse_announcement("Weapons: Thunder, Zeus\nGear:")
+        self.assertEqual(missing_categories(cats), ["War Robot Modules", "Gear"])
 
     def test_no_labels_raises(self):
         with self.assertRaises(ValueError):

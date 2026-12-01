@@ -21,7 +21,7 @@ All output is logged to timestamped files in logs/ with 14-day auto-retention.
 
 import argparse
 import sys
-from announcement import announcement_to_items
+from announcement import categories_to_items, missing_categories, parse_announcement
 import discord_event
 from level_discount import LevelDiscountClassifier
 from logger import DiscountLogger
@@ -79,9 +79,16 @@ def resolve_inputs(item_names: str, event_id: str, date_range: str, logger):
         event = discord_event.fetch_event(event_id)
         logger.info(f"Discord event {event_id}: {event.get('name')}")
         try:
-            item_names = announcement_to_items(discord_event.event_to_announcement(event))
+            categories = parse_announcement(discord_event.event_to_announcement(event))
+            item_names = categories_to_items(categories)
         except ValueError as e:
             raise ValueError(f"Could not parse Discord event {event_id}'s description: {e}") from e
+        missing = missing_categories(categories)
+        if missing:
+            logger.warning(
+                f"Discord event {event_id}'s description has no items under "
+                f"{', '.join(missing)}; check whether a category label was reworded."
+            )
         event_range = discord_event.event_to_date_range(event)
         if not date_range:
             date_range = event_range
