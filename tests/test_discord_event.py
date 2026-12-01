@@ -138,6 +138,17 @@ class TestResolveInputs(unittest.TestCase):
         self.assertEqual(date_range, "11-11 11-18")
         self.logger.warning.assert_called_once()
 
+    def test_missing_category_warns(self):
+        payload = copy.deepcopy(PAYLOAD)
+        event = payload["guild_scheduled_event"]
+        # A reworded label ("Gadgets:") drops the gear category from the parse.
+        event["description"] = event["description"].replace("Gear", "Gadgets")
+        with _get_returning(payload):
+            items, _ = resolve_inputs("", EVENT_ID, "", self.logger)
+        self.assertNotIn("Flashbang", items)
+        self.logger.warning.assert_called_once()
+        self.assertIn("Gear", self.logger.warning.call_args.args[0])
+
     def test_matching_date_range_does_not_warn(self):
         with _get_returning(PAYLOAD):
             resolve_inputs("", EVENT_ID, "11-10 11-17", self.logger)

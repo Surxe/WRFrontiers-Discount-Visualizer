@@ -81,8 +81,10 @@ class DiscountLogger:
         self._log(f"[FAIL] {name:20} -> best={best_guess:50} (conf={confidence:.2f}){reason_str}")
 
     def warning(self, msg: str):
-        """Log a warning."""
+        """Log a warning; under GitHub Actions, also annotate the run with it."""
         self._log(f"[WARN] {msg}")
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            sys.stdout.write(f"::warning::{msg}\n")
 
     def error(self, msg: str):
         """Log an error."""
