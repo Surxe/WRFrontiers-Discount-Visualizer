@@ -1,0 +1,26 @@
+{
+  "week": {
+    "start_year": 2026,
+    "start_month": 12,
+    "start_day": 1,
+    "end_year": 2026,
+    "end_month": 12,
+    "end_day": 8
+  },
+  "items": [
+    "DA_Module_ChassisBulgasari.2",
+    "DA_Module_TorsoBulgasari.1",
+    "DA_Module_ShoulderBulgasari.0",
+    "DA_Module_ChassisCerberus.2",
+    "DA_Module_TorsoCerberus.1",
+    "DA_Module_ShoulderCerberus01.0",
+    "DA_Module_ShoulderCerberus02.1",
+    "DA_Module_ChassisPursuer.2",
+    "DA_Module_TorsoPursuer.1",
+    "DA_Module_ShoulderPursuer.0",
+    "DA_Module_Weapon_Shredder.0",
+    "DA_Module_Weapon_Toccata.0",
+    "DA_Module_Weapon_Scatter.0",
+    "DA_Module_Weapon_Dragoon.0"
+  ]
+}

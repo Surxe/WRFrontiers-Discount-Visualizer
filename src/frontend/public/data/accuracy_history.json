@@ -124,5 +124,14 @@
     "bots_scored_weeks": 57,
     "titans_precision": 0.1667,
     "titans_scored_weeks": 57
+  },
+  {
+    "predicted_week": "2026-12-08",
+    "generated_at": "2026-12-01T14:29:19.001533+00:00",
+    "bots_precision": 0.3897,
+    "bots_at_least_one_top3": 0.7931,
+    "bots_scored_weeks": 58,
+    "titans_precision": 0.1638,
+    "titans_scored_weeks": 58
   }
 ]

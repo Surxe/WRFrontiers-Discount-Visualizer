@@ -3,6 +3,18 @@
     {
       "week": {
         "start_year": 2026,
+        "start_month": 12,
+        "start_day": 1,
+        "end_year": 2026,
+        "end_month": 12,
+        "end_day": 8
+      },
+      "file": "week_grids/grid_2026-12-01.json",
+      "slug": "2026-12-01"
+    },
+    {
+      "week": {
+        "start_year": 2026,
         "start_month": 11,
         "start_day": 24,
         "end_year": 2026,

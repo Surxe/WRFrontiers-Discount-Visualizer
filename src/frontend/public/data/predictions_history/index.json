@@ -1,15 +1,50 @@
 {
-  "generated_at": "2026-11-24T19:29:16.097899-06:00",
+  "generated_at": "2026-12-01T14:29:19.293701+00:00",
   "scoreboard": {
     "window_weeks": 15,
     "bots_scored_weeks": 15,
-    "bots_hits": 13,
-    "bots_rate": 0.8667,
+    "bots_hits": 12,
+    "bots_rate": 0.8,
     "titans_scored_weeks": 15,
     "titans_hits": 12,
     "titans_rate": 0.8
   },
   "weeks": [
+    {
+      "slug": "2026-12-01",
+      "week": {
+        "start_year": 2026,
+        "start_month": 12,
+        "start_day": 1,
+        "end_year": 2026,
+        "end_month": 12,
+        "end_day": 8
+      },
+      "label": "December 1 - 8 (2026)",
+      "file": "predictions_history/prediction_2026-12-01.json",
+      "graded": true,
+      "insufficient_history": {
+        "bots": false,
+        "titans": false
+      },
+      "result": {
+        "bots": {
+          "hits": 0,
+          "listed": 5,
+          "eligible_actual": 3,
+          "top_hit": false,
+          "top3_hit": false,
+          "headline_hit": false
+        },
+        "titans": {
+          "hits": 0,
+          "listed": 2,
+          "eligible_actual": 0,
+          "top_hit": false,
+          "any_titan": false
+        }
+      }
+    },
     {
       "slug": "2026-11-24",
       "week": {

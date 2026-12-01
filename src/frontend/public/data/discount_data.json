@@ -119,6 +119,7 @@
     },
     "OBJID_VirtualBot::pursuer": {
       "weeks": [
+        "2026-12-01",
         "2026-08-11",
         "2026-05-26",
         "2026-03-17",
@@ -127,7 +128,7 @@
         "2025-10-28",
         "2025-07-29"
       ],
-      "avg_weeks_between_discounts": 9.0
+      "avg_weeks_between_discounts": 10.0
     },
     "OBJID_VirtualBot::tyr": {
       "weeks": [
@@ -294,11 +295,12 @@
     },
     "OBJID_VirtualBot::bulgasari": {
       "weeks": [
+        "2026-12-01",
         "2026-03-03",
         "2026-01-27",
         "2025-10-14"
       ],
-      "avg_weeks_between_discounts": 10.0
+      "avg_weeks_between_discounts": 19.7
     },
     "OBJID_VirtualBot::mesa": {
       "weeks": [
@@ -437,6 +439,12 @@
         "2026-11-17"
       ],
       "avg_weeks_between_discounts": null
+    },
+    "OBJID_VirtualBot::cerberus": {
+      "weeks": [
+        "2026-12-01"
+      ],
+      "avg_weeks_between_discounts": null
     }
   },
   "modules": {
@@ -570,6 +578,7 @@
         "2025-05-23"
       ],
       "virtual_bots": [
+        "mercury",
         "orochi",
         "raven"
       ],
@@ -1118,6 +1127,7 @@
         "bulwark",
         "cerberus",
         "hitcher",
+        "mercury",
         "ravana"
       ],
       "avg_weeks_between_discounts": 4.4
@@ -1305,6 +1315,7 @@
     },
     "OBJID_Module::DA_Module_ChassisPursuer.2": {
       "weeks": [
+        "2026-12-01",
         "2026-08-11",
         "2026-05-26",
         "2026-03-17",
@@ -1314,10 +1325,11 @@
         "2025-07-29"
       ],
       "virtual_bots": [],
-      "avg_weeks_between_discounts": 9.0
+      "avg_weeks_between_discounts": 10.0
     },
     "OBJID_Module::DA_Module_TorsoPursuer.1": {
       "weeks": [
+        "2026-12-01",
         "2026-08-11",
         "2026-05-26",
         "2026-03-17",
@@ -1327,10 +1339,11 @@
         "2025-07-29"
       ],
       "virtual_bots": [],
-      "avg_weeks_between_discounts": 9.0
+      "avg_weeks_between_discounts": 10.0
     },
     "OBJID_Module::DA_Module_ShoulderPursuer.0": {
       "weeks": [
+        "2026-12-01",
         "2026-08-11",
         "2026-05-26",
         "2026-03-17",
@@ -1340,7 +1353,7 @@
         "2025-07-29"
       ],
       "virtual_bots": [],
-      "avg_weeks_between_discounts": 9.0
+      "avg_weeks_between_discounts": 10.0
     },
     "OBJID_Module::DA_Module_Weapon_Trident.0": {
       "weeks": [
@@ -1397,6 +1410,7 @@
     },
     "OBJID_Module::DA_Module_Weapon_Scatter.0": {
       "weeks": [
+        "2026-12-01",
         "2026-08-11",
         "2026-05-26",
         "2026-03-17",
@@ -1408,7 +1422,7 @@
       "virtual_bots": [
         "pursuer"
       ],
-      "avg_weeks_between_discounts": 9.0
+      "avg_weeks_between_discounts": 10.0
     },
     "OBJID_Module::DA_Module_Ability_Homing.1": {
       "weeks": [
@@ -2402,33 +2416,37 @@
     },
     "OBJID_Module::DA_Module_ChassisBulgasari.2": {
       "weeks": [
+        "2026-12-01",
         "2026-03-03",
         "2026-01-27",
         "2025-10-14"
       ],
       "virtual_bots": [],
-      "avg_weeks_between_discounts": 10.0
+      "avg_weeks_between_discounts": 19.7
     },
     "OBJID_Module::DA_Module_TorsoBulgasari.1": {
       "weeks": [
+        "2026-12-01",
         "2026-03-03",
         "2026-01-27",
         "2025-10-14"
       ],
       "virtual_bots": [],
-      "avg_weeks_between_discounts": 10.0
+      "avg_weeks_between_discounts": 19.7
     },
     "OBJID_Module::DA_Module_ShoulderBulgasari.0": {
       "weeks": [
+        "2026-12-01",
         "2026-03-03",
         "2026-01-27",
         "2025-10-14"
       ],
       "virtual_bots": [],
-      "avg_weeks_between_discounts": 10.0
+      "avg_weeks_between_discounts": 19.7
     },
     "OBJID_Module::DA_Module_Weapon_Shredder.0": {
       "weeks": [
+        "2026-12-01",
         "2026-03-03",
         "2026-01-27",
         "2025-10-14"
@@ -2436,7 +2454,7 @@
       "virtual_bots": [
         "bulgasari"
       ],
-      "avg_weeks_between_discounts": 10.0
+      "avg_weeks_between_discounts": 19.7
     },
     "OBJID_Module::DA_Module_Ability_ArmorShield.1": {
       "weeks": [
@@ -2621,10 +2639,11 @@
     },
     "OBJID_Module::DA_Module_Weapon_Dragoon.0": {
       "weeks": [
+        "2026-12-01",
         "2025-12-16"
       ],
       "virtual_bots": [],
-      "avg_weeks_between_discounts": null
+      "avg_weeks_between_discounts": 50.0
     },
     "OBJID_Module::DA_Module_Weapon_Noricum.0": {
       "weeks": [
@@ -3298,6 +3317,43 @@
       ],
       "virtual_bots": [
         "relic-tyr"
+      ],
+      "avg_weeks_between_discounts": null
+    },
+    "OBJID_Module::DA_Module_ChassisCerberus.2": {
+      "weeks": [
+        "2026-12-01"
+      ],
+      "virtual_bots": [],
+      "avg_weeks_between_discounts": null
+    },
+    "OBJID_Module::DA_Module_TorsoCerberus.1": {
+      "weeks": [
+        "2026-12-01"
+      ],
+      "virtual_bots": [],
+      "avg_weeks_between_discounts": null
+    },
+    "OBJID_Module::DA_Module_ShoulderCerberus01.0": {
+      "weeks": [
+        "2026-12-01"
+      ],
+      "virtual_bots": [],
+      "avg_weeks_between_discounts": null
+    },
+    "OBJID_Module::DA_Module_ShoulderCerberus02.1": {
+      "weeks": [
+        "2026-12-01"
+      ],
+      "virtual_bots": [],
+      "avg_weeks_between_discounts": null
+    },
+    "OBJID_Module::DA_Module_Weapon_Toccata.0": {
+      "weeks": [
+        "2026-12-01"
+      ],
+      "virtual_bots": [
+        "cerberus"
       ],
       "avg_weeks_between_discounts": null
     }

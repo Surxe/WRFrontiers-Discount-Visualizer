@@ -100,6 +100,10 @@
     "name": "Matriarch"
   },
   {
+    "ref": "OBJID_VirtualBot::mercury",
+    "name": "Mercury"
+  },
+  {
     "ref": "OBJID_VirtualBot::mesa",
     "name": "Mesa"
   },
@@ -286,6 +290,10 @@
   {
     "ref": "OBJID_Module::DA_Module_Weapon_Aftershock.0",
     "name": "Aftershock"
+  },
+  {
+    "ref": "OBJID_Module::DA_Module_Weapon_Anvil.0",
+    "name": "Anvil"
   },
   {
     "ref": "OBJID_Module::DA_Module_Weapon_Bayonet.0",
