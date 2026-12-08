@@ -1,0 +1,31 @@
+{
+  "week": {
+    "start_year": 2026,
+    "start_month": 12,
+    "start_day": 8,
+    "end_year": 2026,
+    "end_month": 12,
+    "end_day": 15
+  },
+  "items": [
+    "DA_Module_ChassisBulwark.2",
+    "DA_Module_TorsoBulwark.1",
+    "DA_Module_ShoulderBulwark.0",
+    "DA_Module_ChassisLancelot.2",
+    "DA_Module_TorsoLancelot.1",
+    "DA_Module_ShoulderLancelot.0",
+    "DA_Module_ChassisRaven.2",
+    "DA_Module_TorsoRaven.1",
+    "DA_Module_ShoulderRaven.0",
+    "DA_Module_Weapon_Thunder.0",
+    "DA_Module_Weapon_Punisher.0",
+    "DA_Module_Weapon_Gozer.0",
+    "DA_Module_Weapon_Slugger.0",
+    "DA_Module_Ability_SmokeWall.1",
+    "DA_Module_Ability_RegenerationFull.1",
+    "DA_Module_Ability_BlastWave.1",
+    "DA_Module_Ability_InfiniteAmmo.1",
+    "DA_Module_Ability_SpeedBoost.1",
+    "DA_Module_Ability_CounterAttack.1"
+  ]
+}

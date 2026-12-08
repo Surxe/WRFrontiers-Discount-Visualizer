@@ -1,137 +1,29 @@
 {
-  "generated_at": "2026-12-01T15:55:25.307400+00:00",
+  "generated_at": "2026-12-08T22:07:05.991820+00:00",
   "method": "historical discount rate by wait (since discount or release); position-calibrated odds",
   "predictedWeek": {
     "start_year": 2026,
     "start_month": 12,
-    "start_day": 8,
+    "start_day": 15,
     "end_year": 2026,
     "end_month": 12,
-    "end_day": 15,
-    "slug": "2026-12-08",
-    "label": "December 8 - 15 (2026)"
+    "end_day": 22,
+    "slug": "2026-12-15",
+    "label": "December 15 - 22 (2026)"
   },
   "bots": [
-    {
-      "ref": "OBJID_VirtualBot::lancelot",
-      "id": "lancelot",
-      "name": "Lancelot",
-      "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_DevbotLancelot",
-      "items_anchor": "bot-lancelot",
-      "rank": 1,
-      "weeks_since_discount": 15,
-      "weeks_since_release": null,
-      "historical_rate_pct": 40.9,
-      "avg_interval": 9.7,
-      "likelihood_pct": 48.3,
-      "associated": [
-        {
-          "id": "DA_Module_Weapon_Punisher.0",
-          "name": "Punisher",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Modules/T_Module_Weapon_Punisher",
-          "rarity": "DA_ModuleRarity_Common.0",
-          "group": "light-weapon"
-        },
-        {
-          "id": "DA_Module_Ability_SpeedBoost.1",
-          "name": "Sprint Reactor",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_SpeedBoost",
-          "rarity": "DA_ModuleRarity_Common.0",
-          "group": "supply-gear"
-        },
-        {
-          "id": "DA_Module_Ability_CounterAttack.1",
-          "name": "Reflector",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_Counterattack",
-          "rarity": "DA_ModuleRarity_Uncommon.0",
-          "group": "cycle-gear"
-        }
-      ]
-    },
-    {
-      "ref": "OBJID_VirtualBot::griffin",
-      "id": "griffin",
-      "name": "Griffin",
-      "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_DevbotGriffin",
-      "items_anchor": "bot-griffin",
-      "rank": 2,
-      "weeks_since_discount": 15,
-      "weeks_since_release": null,
-      "historical_rate_pct": 40.9,
-      "avg_interval": 11.5,
-      "likelihood_pct": 48.3,
-      "associated": [
-        {
-          "id": "DA_Module_Weapon_Buckshot.0",
-          "name": "Quantum",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Modules/T_Module_Weapon_Buckshot",
-          "rarity": "DA_ModuleRarity_Common.0",
-          "group": "light-weapon"
-        },
-        {
-          "id": "DA_Module_Ability_SmokeWall.1",
-          "name": "Holofield",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_SmokeWall",
-          "rarity": "DA_ModuleRarity_Common.0",
-          "group": "supply-gear"
-        },
-        {
-          "id": "DA_Module_Ability_Umbrella.1",
-          "name": "Umbrella",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_Umbrella_Icon",
-          "rarity": "DA_ModuleRarity_Common.0",
-          "group": "cycle-gear"
-        }
-      ]
-    },
-    {
-      "ref": "OBJID_VirtualBot::cyclops",
-      "id": "cyclops",
-      "name": "Cyclops",
-      "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_DevbotCyclops",
-      "items_anchor": "bot-cyclops",
-      "rank": 3,
-      "weeks_since_discount": 15,
-      "weeks_since_release": null,
-      "historical_rate_pct": 40.9,
-      "avg_interval": 9.3,
-      "likelihood_pct": 48.3,
-      "associated": [
-        {
-          "id": "DA_Module_Weapon_Twinflare.0",
-          "name": "Gemini",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Modules/T_Module_Weapon_Twinflare",
-          "rarity": "DA_ModuleRarity_Rare.0",
-          "group": "heavy-weapon"
-        },
-        {
-          "id": "DA_Module_Ability_DashBlinkedVisible.1",
-          "name": "Blink",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_DashBlinkedVisible",
-          "rarity": "DA_ModuleRarity_Common.0",
-          "group": "supply-gear"
-        },
-        {
-          "id": "DA_Module_Ability_Homing.1",
-          "name": "Homing Missile",
-          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_RedeemerIcon",
-          "rarity": "DA_ModuleRarity_Common.0",
-          "group": "cycle-gear"
-        }
-      ]
-    },
     {
       "ref": "OBJID_VirtualBot::phantom",
       "id": "phantom",
       "name": "Phantom",
       "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_DevbotPhantom",
       "items_anchor": "bot-phantom",
-      "rank": 4,
-      "weeks_since_discount": 14,
+      "rank": 1,
+      "weeks_since_discount": 15,
       "weeks_since_release": null,
-      "historical_rate_pct": 37.7,
+      "historical_rate_pct": 40.0,
       "avg_interval": 9.5,
-      "likelihood_pct": 25.0,
+      "likelihood_pct": 53.4,
       "associated": [
         {
           "id": "DA_Module_Weapon_Toxin.0",
@@ -162,12 +54,12 @@
       "name": "Garuda",
       "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_DevbotGaruda",
       "items_anchor": "bot-garuda",
-      "rank": 5,
-      "weeks_since_discount": 14,
+      "rank": 2,
+      "weeks_since_discount": 15,
       "weeks_since_release": null,
-      "historical_rate_pct": 37.7,
+      "historical_rate_pct": 40.0,
       "avg_interval": 11.0,
-      "likelihood_pct": 25.0,
+      "likelihood_pct": 53.4,
       "associated": [
         {
           "id": "DA_Module_Weapon_Orkan.0",
@@ -191,6 +83,121 @@
           "group": "cycle-gear"
         }
       ]
+    },
+    {
+      "ref": "OBJID_VirtualBot::relic-lancelot",
+      "id": "relic-lancelot",
+      "name": "Relic Lancelot",
+      "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_DevbotRelicLancelot",
+      "items_anchor": "bot-relic-lancelot",
+      "rank": 3,
+      "weeks_since_discount": 14,
+      "weeks_since_release": null,
+      "historical_rate_pct": 37.3,
+      "avg_interval": null,
+      "likelihood_pct": 37.3,
+      "associated": [
+        {
+          "id": "DA_Module_Weapon_RelicOrkan.0",
+          "name": "Relic Orkan",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Modules/T_Module_Weapon_RelicOrkan",
+          "rarity": "DA_ModuleRarity_Epic.0",
+          "group": "light-weapon"
+        },
+        {
+          "id": "DA_Module_Ability_SpeedBoost.1",
+          "name": "Sprint Reactor",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_SpeedBoost",
+          "rarity": "DA_ModuleRarity_Common.0",
+          "group": "supply-gear"
+        },
+        {
+          "id": "DA_Module_Ability_CounterAttack.1",
+          "name": "Reflector",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_Counterattack",
+          "rarity": "DA_ModuleRarity_Uncommon.0",
+          "group": "cycle-gear"
+        },
+        {
+          "id": "DA_Module_Weapon_RelicThunder.0",
+          "name": "Relic Thunder",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Modules/T_Module_Weapon_RelicThunder",
+          "rarity": "DA_ModuleRarity_Epic.0",
+          "group": "heavy-weapon"
+        }
+      ]
+    },
+    {
+      "ref": "OBJID_VirtualBot::griffin",
+      "id": "griffin",
+      "name": "Griffin",
+      "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_DevbotGriffin",
+      "items_anchor": "bot-griffin",
+      "rank": 4,
+      "weeks_since_discount": 16,
+      "weeks_since_release": null,
+      "historical_rate_pct": 32.8,
+      "avg_interval": 11.5,
+      "likelihood_pct": 24.6,
+      "associated": [
+        {
+          "id": "DA_Module_Weapon_Buckshot.0",
+          "name": "Quantum",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Modules/T_Module_Weapon_Buckshot",
+          "rarity": "DA_ModuleRarity_Common.0",
+          "group": "light-weapon"
+        },
+        {
+          "id": "DA_Module_Ability_SmokeWall.1",
+          "name": "Holofield",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_SmokeWall",
+          "rarity": "DA_ModuleRarity_Common.0",
+          "group": "supply-gear"
+        },
+        {
+          "id": "DA_Module_Ability_Umbrella.1",
+          "name": "Umbrella",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_Umbrella_Icon",
+          "rarity": "DA_ModuleRarity_Common.0",
+          "group": "cycle-gear"
+        }
+      ]
+    },
+    {
+      "ref": "OBJID_VirtualBot::cyclops",
+      "id": "cyclops",
+      "name": "Cyclops",
+      "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_DevbotCyclops",
+      "items_anchor": "bot-cyclops",
+      "rank": 5,
+      "weeks_since_discount": 16,
+      "weeks_since_release": null,
+      "historical_rate_pct": 32.8,
+      "avg_interval": 9.3,
+      "likelihood_pct": 24.6,
+      "associated": [
+        {
+          "id": "DA_Module_Weapon_Twinflare.0",
+          "name": "Gemini",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Modules/T_Module_Weapon_Twinflare",
+          "rarity": "DA_ModuleRarity_Rare.0",
+          "group": "heavy-weapon"
+        },
+        {
+          "id": "DA_Module_Ability_DashBlinkedVisible.1",
+          "name": "Blink",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_DashBlinkedVisible",
+          "rarity": "DA_ModuleRarity_Common.0",
+          "group": "supply-gear"
+        },
+        {
+          "id": "DA_Module_Ability_Homing.1",
+          "name": "Homing Missile",
+          "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Abilities/T_RedeemerIcon",
+          "rarity": "DA_ModuleRarity_Common.0",
+          "group": "cycle-gear"
+        }
+      ]
     }
   ],
   "titans": [
@@ -201,9 +208,9 @@
       "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_Titan_Norna",
       "items_anchor": "bot-norna",
       "rank": 1,
-      "weeks_since_discount": 12,
+      "weeks_since_discount": 13,
       "weeks_since_release": null,
-      "historical_rate_pct": 20.8,
+      "historical_rate_pct": 22.2,
       "avg_interval": 7.8,
       "likelihood_pct": 47.6,
       "associated": []
@@ -215,9 +222,9 @@
       "icon_path": "/WRFrontiers/Content/Sparrow/UI/Textures/Presets/T_Preset_Titan_Grim",
       "items_anchor": "bot-grim",
       "rank": 2,
-      "weeks_since_discount": 11,
+      "weeks_since_discount": 12,
       "weeks_since_release": null,
-      "historical_rate_pct": 16.3,
+      "historical_rate_pct": 20.3,
       "avg_interval": 11.6,
       "likelihood_pct": 42.9,
       "associated": []
@@ -226,84 +233,81 @@
   "accuracy": {
     "bots": {
       "top_n": 5,
-      "scored_weeks": 58,
-      "any_weeks": 58,
+      "scored_weeks": 59,
+      "any_weeks": 59,
       "any_rate": 1.0,
       "per_position": [
-        0.4828,
-        0.5862,
-        0.3793,
-        0.2414,
-        0.2586
+        0.4915,
+        0.5763,
+        0.3729,
+        0.2373,
+        0.2542
       ],
       "per_position_conditional": [
-        0.4828,
-        0.5862,
-        0.3793,
-        0.2414,
-        0.2586
+        0.4915,
+        0.5763,
+        0.3729,
+        0.2373,
+        0.2542
       ],
-      "precision": 0.3897,
+      "precision": 0.3864,
       "at_least_one": {
-        "1": 0.4828,
-        "2": 0.7414,
-        "3": 0.7931,
-        "4": 0.8276,
-        "5": 0.8793
+        "1": 0.4915,
+        "2": 0.7458,
+        "3": 0.7966,
+        "4": 0.8305,
+        "5": 0.8814
       },
       "presence_rate": 1.0
     },
     "titans": {
       "top_n": 2,
-      "scored_weeks": 58,
+      "scored_weeks": 59,
       "any_weeks": 21,
-      "any_rate": 0.3621,
+      "any_rate": 0.3559,
       "per_position": [
-        0.1724,
-        0.1552
+        0.1695,
+        0.1525
       ],
       "per_position_conditional": [
         0.4762,
         0.4286
       ],
-      "precision": 0.1638,
+      "precision": 0.161,
       "at_least_one": {
-        "1": 0.1724,
-        "2": 0.3276
+        "1": 0.1695,
+        "2": 0.322
       },
-      "presence_rate": 0.3788
+      "presence_rate": 0.3731
     }
   },
   "methodology": {
     "method": "historical-rate ranked, position-calibrated",
-    "predicted_week": "2026-12-08",
-    "scored_weeks": 58,
+    "predicted_week": "2026-12-15",
+    "scored_weeks": 59,
     "rate_wait_window": 2,
     "example": {
-      "bot_id": "lancelot",
-      "name": "Lancelot",
+      "bot_id": "phantom",
+      "name": "Phantom",
       "rank": 1,
       "weeks_since_discount": 15,
       "weeks_since_release": null,
-      "historical_rate_pct": 40.9,
-      "slot_hit_rate": 0.4828,
-      "slot_hits": 28,
-      "likelihood_pct": 48.3,
+      "historical_rate_pct": 40.0,
+      "slot_hit_rate": 0.4915,
+      "slot_hits": 29,
+      "likelihood_pct": 53.4,
       "pooled": true,
       "tie_ranks": [
         1,
-        2,
-        3
+        2
       ],
       "tie_slot_rates": [
-        0.4828,
-        0.5862,
-        0.3793
+        0.4915,
+        0.5763
       ],
       "tie_slot_hits": [
-        28,
-        34,
-        22
+        29,
+        34
       ]
     }
   }
