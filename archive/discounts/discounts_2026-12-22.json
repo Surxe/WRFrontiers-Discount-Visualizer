@@ -1,0 +1,30 @@
+{
+  "week": {
+    "start_year": 2026,
+    "start_month": 12,
+    "start_day": 22,
+    "end_year": 2026,
+    "end_month": 12,
+    "end_day": 29
+  },
+  "items": [
+    "DA_Module_ChassisGaruda.2",
+    "DA_Module_TorsoGaruda.1",
+    "DA_Module_ShoulderGaruda.0",
+    "DA_Module_ChassisWyrm.2",
+    "DA_Module_TorsoWyrm.1",
+    "DA_Module_ShoulderWyrm.0",
+    "DA_Module_ChassisKernel.2",
+    "DA_Module_TorsoKernel.1",
+    "DA_Module_ShoulderKernel.0",
+    "DA_Module_Weapon_Bayonet.0",
+    "DA_Module_Weapon_Hefty.0",
+    "DA_Module_Weapon_Orkan.0",
+    "DA_Module_Weapon_Aftershock.0",
+    "DA_Module_Ability_ArmorShield.1",
+    "DA_Module_Ability_SupplySurge.1",
+    "DA_Module_Ability_DashBlinkedVisible.1",
+    "DA_Module_Ability_IronVeil.1",
+    "DA_Module_Ability_Regeneration.1"
+  ]
+}
