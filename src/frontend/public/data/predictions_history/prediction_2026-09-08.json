@@ -68,7 +68,7 @@
       "weeks_since_discount": 11,
       "weeks_since_release": null,
       "historical_rate_pct": 26.5,
-      "avg_interval": 10.5,
+      "avg_interval": 9.7,
       "likelihood_pct": 47.4,
       "associated": [
         {
@@ -179,7 +179,7 @@
       "weeks_since_discount": null,
       "weeks_since_release": 9,
       "historical_rate_pct": 21.4,
-      "avg_interval": null,
+      "avg_interval": 16.0,
       "likelihood_pct": 22.2,
       "associated": [
         {

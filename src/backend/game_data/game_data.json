@@ -152,6 +152,10 @@
     "name": "Relic Scorpion"
   },
   {
+    "ref": "OBJID_VirtualBot::relic-siren",
+    "name": "Relic Siren"
+  },
+  {
     "ref": "OBJID_VirtualBot::relic-tyr",
     "name": "Relic Tyr"
   },
@@ -418,6 +422,10 @@
   {
     "ref": "OBJID_Module::DA_Module_Weapon_Railgun.0",
     "name": "Railgun"
+  },
+  {
+    "ref": "OBJID_Module::DA_Module_Weapon_RelicDragoon.0",
+    "name": "Relic Dragoon"
   },
   {
     "ref": "OBJID_Module::DA_Module_Weapon_RelicOrkan.0",
