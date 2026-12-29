@@ -10,7 +10,8 @@ Usage:
 Give exactly one of --items or --event-id. --event-id reads WRF's Discord
 scheduled event (discord_event.py) and parses its description as the
 announcement (announcement.py). --date-range is required with --items; with
---event-id it defaults to the event's dates, and an explicit one wins.
+--event-id it defaults to the event's dates, and an explicit one wins. It is
+"mm-dd mm-dd" (the year nearest to today is assumed) or "yyyy-mm-dd yyyy-mm-dd".
 
 Example:
     python src/backend/run.py --items "Phantom, Lighter, Blink" --date-range "06-16 06-23"
@@ -26,8 +27,9 @@ import discord_event
 from level_discount import LevelDiscountClassifier
 from logger import DiscountLogger
 from step1_build_game_data import run_step as run_step1
-from step2_map_items import run_step as run_step2
+from step2_map_items import parse_date_range, run_step as run_step2
 from step3_archive_gen_grid import run_step as run_step3
+from week_dates import week_bounds
 
 def parse_args(argv=None):
     parser = argparse.ArgumentParser(
@@ -49,7 +51,8 @@ def parse_args(argv=None):
         "--date-range",
         dest="target_date_range",
         default="",
-        help="Target date range for the discount week, e.g. \"06-16 06-23\". "
+        help="Target date range for the discount week, e.g. \"06-16 06-23\" or "
+             "\"2026-06-16 2026-06-23\". Without years, the ones nearest to today are used. "
              "Required with --items; defaults to the event's dates with --event-id.",
     )
     parser.add_argument(
@@ -65,7 +68,7 @@ def parse_args(argv=None):
 
 
 def resolve_inputs(item_names: str, event_id: str, date_range: str, logger):
-    """Return (comma-separated items, "mm-dd mm-dd") from exactly one item source.
+    """Return (comma-separated items, date range) from exactly one item source.
 
     Raises ValueError with a user-facing message on bad or conflicting inputs.
     """
@@ -90,9 +93,13 @@ def resolve_inputs(item_names: str, event_id: str, date_range: str, logger):
                 f"{', '.join(missing)}; check whether a category label was reworded."
             )
         event_range = discord_event.event_to_date_range(event)
-        if not date_range:
+        event_week = parse_date_range(event_range)
+        event_start, _ = week_bounds(event_week)
+        # Compare resolved weeks: "11-10 11-17" is the event's week too. A range
+        # without years is read relative to the event, whose year is known.
+        if not date_range or parse_date_range(date_range, today=event_start) == event_week:
             date_range = event_range
-        elif date_range != event_range:
+        else:
             logger.warning(
                 f"--date-range {date_range} differs from the event's dates {event_range}; "
                 "using --date-range."

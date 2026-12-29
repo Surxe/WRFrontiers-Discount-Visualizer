@@ -18,42 +18,36 @@ guess + confidence) rather than silently guessed, so a genuinely new/unknown ite
 surfaces for a human to map.
 """
 
+import re
 import sys
 import json
-from datetime import datetime
+from datetime import date
 from config import (
     TEMP_DIR, MANUAL_MAPPING_JSON, GAME_DATA_JSON, DISCOUNTS_OUTPUT,
     VIRTUAL_BOT_JSON, MODULE_JSON,
     JEV_API_KEY, JEV_MODEL, JEV_ACCEPT_THRESHOLD, JEV_SPLIT_PIECE_THRESHOLD,
 )
 from jev_mapper import JevMapper
+from week_dates import resolve_week
 
-def parse_date_range(date_str: str) -> dict:
-    parts = date_str.split(" ")
-    if len(parts) != 2:
-        raise ValueError(f"Date range must be in format 'mm-dd mm-dd', got '{date_str}'")
-    
-    current_year = datetime.now().year
-    
+_DATE_RE = re.compile(r"(?:(\d{4})-)?(\d{1,2})-(\d{1,2})")
+
+def parse_date_range(date_str: str, *, today: date | None = None) -> dict:
+    """Parse 'mm-dd mm-dd' or 'yyyy-mm-dd yyyy-mm-dd' into a week with full dates."""
+    matches = [_DATE_RE.fullmatch(part) for part in date_str.split()]
+    if len(matches) != 2 or not all(matches):
+        raise ValueError(
+            f"Date range must be in format 'mm-dd mm-dd' or 'yyyy-mm-dd yyyy-mm-dd', got '{date_str}'"
+        )
+
+    start, end = (
+        (int(month), int(day), int(year) if year else None)
+        for year, month, day in (m.groups() for m in matches)
+    )
     try:
-        start_date = datetime.strptime(f"{current_year}-{parts[0]}", "%Y-%m-%d")
-        
-        end_month_str, end_day_str = parts[1].split("-")
-        end_month = int(end_month_str)
-        end_year = current_year
-        if end_month < start_date.month:
-            end_year += 1
-            
-        end_date = datetime.strptime(f"{end_year}-{parts[1]}", "%Y-%m-%d")
+        return resolve_week(start, end, today=today)
     except ValueError as e:
-        raise ValueError(f"Invalid date format. Expected 'mm-dd mm-dd': {e}")
-    
-    return {
-        "start_month": start_date.strftime("%B"),
-        "start_day": start_date.day,
-        "end_month": end_date.strftime("%B"),
-        "end_day": end_date.day
-    }
+        raise ValueError(f"Invalid date range '{date_str}': {e}") from e
 
 def perform_mapping(
     items: list[str],

@@ -30,7 +30,8 @@ This is the routine when a new in-game discount week is announced.
     description (`War Robot Modules:` / `Weapons:` / `Gear:`) with
     `src/backend/announcement.py`. The event must still be live; an ended or deleted event
     is an error.
-- **Date range** — start and end dates as `mm-dd mm-dd` (e.g. `06-16 06-23`). Required with
+- **Date range** — start and end dates as `mm-dd mm-dd` (e.g. `06-16 06-23`), which assumes
+  the year nearest to today, or as `yyyy-mm-dd yyyy-mm-dd`. Required with
   plain items; with an event id it defaults to the event's start/end dates (UTC), and an
   explicit range wins.
 
@@ -48,7 +49,7 @@ In GitHub, open **Actions → All → Run workflow** and fill in:
 |-------|-------------|
 | `items` | Comma-separated item names. Fill this **or** `event_id` |
 | `event_id` | Optional alternative to `items`: the Discord event id (leave `items` empty) |
-| `target_date_range` | Week range, e.g. `06-16 06-23`. Optional with `event_id` (defaults to the event's dates) |
+| `target_date_range` | Week range, e.g. `06-16 06-23` or `2026-06-16 2026-06-23`. Optional with `event_id` (defaults to the event's dates) |
 | `skip_deploy` | Leave unchecked to build and deploy; check to map only |
 
 The **All** workflow (`.github/workflows/all.yml`) runs four stages:
