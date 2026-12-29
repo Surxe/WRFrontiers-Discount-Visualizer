@@ -36,8 +36,8 @@ const nextWeekHref = nextWeek
 // Predicted (not-yet-published) next week, surfaced as a "Next" link in the
 // sidebar that points at the /predictions page.
 const predictions = fetchPredictions();
-const predictedLabel = predictions?.predictedWeek?.label ?? null;
-const predictedHref = predictedLabel ? `${baseUrl}predictions` : null;
+const predictedWeek = predictions?.predictedWeek ?? null;
+const predictedHref = predictedWeek ? `${baseUrl}predictions` : null;
 // On the latest week there is no archived "next" week, so the Next button
 // points at the predicted upcoming week instead of disappearing.
 const nextNavHref = nextWeekHref ?? predictedHref;
@@ -192,7 +192,7 @@ for (const w of weekEntries) {
 			baseUrl={baseUrl}
 			nextWeek={nextWeek}
 			nextWeekHref={nextWeekHref}
-			predictedLabel={predictedLabel}
+			predictedWeek={predictedWeek}
 			predictedHref={predictedHref}
 		>
 			<div class="app-content">

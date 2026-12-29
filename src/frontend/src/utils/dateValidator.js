@@ -1,27 +1,8 @@
-import { normalizeWeek, weekEndDate, weekStartDate } from './weekDates.js';
+import { weekEndDate, weekStartDate } from './weekDates.js';
 
-export function parseDateRange(weekOrDateRange) {
-  if (!weekOrDateRange) return null;
-  const week = typeof weekOrDateRange === 'string'
-    ? { date_range: weekOrDateRange }
-    : weekOrDateRange;
-  const normalized = normalizeWeek(week);
-  if (!normalized) return null;
-
-  return {
-    start: weekStartDate(normalized),
-    end: weekEndDate(normalized),
-  };
-}
-
-export function getWeekStatus(weekOrDateRange) {
-  const range = parseDateRange(weekOrDateRange);
-  if (!range) return null;
-
-  const now = new Date();
-  if (now >= range.start && now <= range.end) return 'current';
-  if (now < range.start) return 'upcoming';
-  return 'past';
+function weekRange(week) {
+  const start = weekStartDate(week);
+  return start && { start, end: weekEndDate(week) };
 }
 
 export function getCurrentOrLatestWeek(weeks) {
@@ -29,7 +10,7 @@ export function getCurrentOrLatestWeek(weeks) {
 
   const now = new Date();
   for (const week of weeks) {
-    const range = parseDateRange(week);
+    const range = weekRange(week);
     if (range && now >= range.start && now <= range.end) {
       return week;
     }
@@ -40,7 +21,7 @@ export function getCurrentOrLatestWeek(weeks) {
 
 function sortedWeeks(weeks) {
   return (weeks || [])
-    .map((week) => ({ week, range: parseDateRange(week) }))
+    .map((week) => ({ week, range: weekRange(week) }))
     .filter((entry) => entry.range)
     .sort((a, b) => a.range.start.getTime() - b.range.start.getTime());
 }

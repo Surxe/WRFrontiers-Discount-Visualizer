@@ -6,12 +6,11 @@ import '../../vendor/wrf-design/index.css';
 import { fetchPredictions } from '../utils/predictions.js';
 import { getTexturePath } from '../utils/textures.js';
 import { formatLikelihood, formatWait } from '../utils/predictionFormat.js';
+import { formatWeek } from '../utils/weekDates.js';
 
 const baseUrl = /** @type {string} */ ((import.meta as any).env?.BASE_URL) || '/';
 const predictions = fetchPredictions();
-const rawLabel = predictions?.predictedWeek?.label ?? null;
-// "September 1 - 8 (2026)" -> "September 1 - 8, 2026"
-const dateRange = rawLabel ? rawLabel.replace(/\s*\((\d{4})\)\s*$/, ', $1') : null;
+const dateRange = formatWeek(predictions?.predictedWeek, 'sentence');
 
 const bots = (predictions?.bots ?? []).slice(0, 5);
 const titans = (predictions?.titans ?? []).slice(0, 2);
