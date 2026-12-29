@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import re
-from datetime import date, datetime
+from datetime import date
 from typing import Any
 
 
@@ -44,9 +44,62 @@ def _month_number(month: str | int) -> int:
     raise ValueError(f"Invalid month name: {month}")
 
 
-def _parse_date_part(part: str, fallback_month: int | None = None, fallback_year: int | None = None) -> dict[str, int]:
+# One side of a window: (month, day, year), with year None when it was not given.
+DatePart = tuple[int, int, "int | None"]
+
+
+def _nearest_start(month: int, day: int, today: date) -> date:
+    """The month/day in last, this or next year whose date is nearest to today."""
+    candidates = []
+    for year in (today.year - 1, today.year, today.year + 1):
+        try:
+            candidates.append(date(year, month, day))
+        except ValueError:  # Feb 29 outside a leap year
+            continue
+    if not candidates:
+        raise ValueError(f"Invalid month/day: {month:02d}-{day:02d}")
+    return min(candidates, key=lambda d: abs(d - today))
+
+
+def resolve_week(start: DatePart, end: DatePart, *, today: date | None = None) -> dict[str, int]:
+    """Resolve a window's two sides to a week dict with full dates.
+
+    This is the only place a missing year is filled in. An explicit year always
+    wins. With none, the start takes the year that puts it nearest to ``today``:
+    the current year, except around New Year. The end falls in the start's year,
+    or the next one if its month/day is before the start's.
+    """
+    start_month, start_day, start_year = start
+    end_month, end_day, end_year = end
+    wraps = (end_month, end_day) < (start_month, start_day)
+
+    if start_year is None:
+        if end_year is not None:
+            start_year = end_year - 1 if wraps else end_year
+        else:
+            start_year = _nearest_start(start_month, start_day, today or date.today()).year
+    if end_year is None:
+        end_year = start_year + 1 if wraps else start_year
+
+    start_date = date(start_year, start_month, start_day)
+    end_date = date(end_year, end_month, end_day)
+    if end_date < start_date:
+        raise ValueError(f"Week ends ({end_date}) before it starts ({start_date})")
+
+    return {
+        "start_year": start_date.year,
+        "start_month": start_date.month,
+        "start_day": start_date.day,
+        "end_year": end_date.year,
+        "end_month": end_date.month,
+        "end_day": end_date.day,
+    }
+
+
+def _parse_date_part(part: str, fallback_month: int | None = None) -> DatePart:
     cleaned = re.sub(r"(\d+)(st|nd|rd|th)", r"\1", part.strip(), flags=re.IGNORECASE)
-    match = re.search(r"([A-Za-z]+)?\s*(\d{1,2})(?:,?\s*(\d{4}))?", cleaned)
+    # The year may be bare or in format_week's parentheses: "8, 2026", "8 (2026)".
+    match = re.search(r"([A-Za-z]+)?\s*(\d{1,2})(?!\d)(?:,?\s*\(?(\d{4})\)?)?", cleaned)
     if not match:
         raise ValueError(f"Could not parse date part: {part}")
 
@@ -58,51 +111,27 @@ def _parse_date_part(part: str, fallback_month: int | None = None, fallback_year
     else:
         raise ValueError(f"Missing month in date part: {part}")
 
-    year = int(year_text) if year_text else fallback_year
-    if year is None:
-        year = datetime.now().year
-
-    return {"year": year, "month": month, "day": int(day_text)}
+    return month, int(day_text), int(year_text) if year_text else None
 
 
-def normalize_week(value: dict[str, Any] | str) -> dict[str, int]:
+def normalize_week(value: dict[str, Any] | str, *, today: date | None = None) -> dict[str, int]:
+    """A week dict with full integer dates, from a week dict or a date range string.
+
+    Years missing from the input are filled in by ``resolve_week``.
+    """
     if isinstance(value, dict) and all(
         key in value
         for key in ("start_month", "start_day", "end_month", "end_day")
-    ) and "start_year" not in value:
-        start_month = _month_number(value["start_month"])
-        end_month = _month_number(value["end_month"])
-        current_year = datetime.now().year
-        
-        start_year = current_year
-        end_year = current_year
-        
-        if end_month < start_month:
-            end_year = start_year + 1
-        
-        return {
-            "start_year": start_year,
-            "start_month": start_month,
-            "start_day": int(value["start_day"]),
-            "end_year": end_year,
-            "end_month": end_month,
-            "end_day": int(value["end_day"]),
-        }
-
-    if isinstance(value, dict) and all(
-        key in value
-        for key in ("start_year", "start_month", "start_day", "end_year", "end_month", "end_day")
     ):
-        start_month = _month_number(value["start_month"])
-        end_month = _month_number(value["end_month"])
-        return {
-            "start_year": int(value["start_year"]),
-            "start_month": start_month,
-            "start_day": int(value["start_day"]),
-            "end_year": int(value["end_year"]),
-            "end_month": end_month,
-            "end_day": int(value["end_day"]),
-        }
+        start, end = (
+            (
+                _month_number(value[f"{side}_month"]),
+                int(value[f"{side}_day"]),
+                int(value[f"{side}_year"]) if value.get(f"{side}_year") is not None else None,
+            )
+            for side in ("start", "end")
+        )
+        return resolve_week(start, end, today=today)
 
     if isinstance(value, dict) and "date_range" in value:
         value = value["date_range"]
@@ -114,23 +143,34 @@ def normalize_week(value: dict[str, Any] | str) -> dict[str, int]:
     if len(parts) != 2:
         raise ValueError(f"Could not parse date range: {value}")
 
-    current_year = datetime.now().year
-    start = _parse_date_part(parts[0], fallback_year=current_year)
-    end = _parse_date_part(parts[1], fallback_month=start["month"], fallback_year=start["year"])
+    start = _parse_date_part(parts[0])
+    end = _parse_date_part(parts[1], fallback_month=start[0])
+    return resolve_week(start, end, today=today)
 
-    if end["month"] == 1 and start["month"] == 12 and "2026" not in parts[1] and "2027" not in parts[1]:
-        end["year"] = start["year"] + 1
-    elif date(end["year"], end["month"], end["day"]) < date(start["year"], start["month"], start["day"]):
-        end["year"] += 1
 
-    return {
-        "start_year": start["year"],
-        "start_month": start["month"],
-        "start_day": start["day"],
-        "end_year": end["year"],
-        "end_month": end["month"],
-        "end_day": end["day"],
-    }
+def week_bounds(week: dict[str, Any]) -> tuple[date, date]:
+    """The week's (start, end) dates."""
+    w = normalize_week(week)
+    return (
+        date(w["start_year"], w["start_month"], w["start_day"]),
+        date(w["end_year"], w["end_month"], w["end_day"]),
+    )
+
+
+def overlapping_weeks(week: dict[str, Any], others: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The weeks in ``others`` that share days with ``week``.
+
+    A shared boundary day is not an overlap (each window starts on the day the
+    previous one ends), and neither is a window with the same start: that is the
+    same week being re-archived.
+    """
+    start, end = week_bounds(week)
+    result = []
+    for other in others:
+        other_start, other_end = week_bounds(other)
+        if other_start != start and other_start < end and start < other_end:
+            result.append(other)
+    return result
 
 
 def week_slug(week: dict[str, Any]) -> str:

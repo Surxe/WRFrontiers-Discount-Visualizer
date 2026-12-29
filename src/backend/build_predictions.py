@@ -32,6 +32,7 @@ kept distinct from the live calibration trend in ``accuracy_history.json``.
 """
 
 import json
+from collections import Counter
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
@@ -49,7 +50,7 @@ from config import (
     ROBOT_RELEASE_DATES_JSON,
     STANDALONE_MODULE_GROUPS,
 )
-from week_dates import format_week, normalize_week, week_slug, week_sort_key
+from week_dates import format_week, normalize_week, week_bounds, week_slug, week_sort_key
 
 # Discountable module groups that ride along with a regular bot's factory
 # loadout. Titan weapons are excluded (they never co-discount with a mech).
@@ -94,6 +95,10 @@ RATE_PRIOR_MISSES = 9
 # weeks precede it; before that the rate model has nothing to go on. Matches
 # where the old two-prior-discounts rule first filled a five-bot slate.
 MIN_PRIOR_WEEKS = 8
+
+# The predicted period's length is the most common one among this many of the
+# latest periods.
+PREDICTED_LENGTH_WINDOW = 8
 
 STAGE_RELEASE = "release"
 STAGE_DISCOUNT = "discount"
@@ -333,21 +338,22 @@ def _resolve_gear(bot_id, vbot_data, modules_data, preset_data):
 
 
 def _predicted_week(manifest: dict) -> dict:
-    """Date range of the next discount period, from the most recent one.
+    """Date range of the next discount period, from the most recent ones.
 
-    The next period starts when the latest one ends and spans the same length,
-    so its exact dates are known even though it is only discovered up to a week
-    in advance (hence the page never labels it "next").
+    The next period starts when the latest one ends. Its length is not known in
+    advance, so it is assumed to be the most common length of the latest
+    ``PREDICTED_LENGTH_WINDOW`` periods (the shorter one on a tie): one unusual
+    window does not change it, a lasting change does. The page never labels it
+    "next", since the latest period may itself not have started yet.
     """
     weeks = manifest.get("weeks", [])
     if not weeks:
         raise ValueError("weeks.json manifest is empty; cannot predict.")
-    latest = normalize_week(weeks[0]["week"])
-    start = date(latest["start_year"], latest["start_month"], latest["start_day"])
-    end = date(latest["end_year"], latest["end_month"], latest["end_day"])
-    length = end - start
-    pred_start = end
-    pred_end = end + length
+    bounds = [week_bounds(entry["week"]) for entry in weeks[:PREDICTED_LENGTH_WINDOW]]
+    counts = Counter(end - start for start, end in bounds)
+    length = min(counts, key=lambda days: (-counts[days], days))
+    pred_start = bounds[0][1]
+    pred_end = pred_start + length
     return {
         "start_year": pred_start.year,
         "start_month": pred_start.month,

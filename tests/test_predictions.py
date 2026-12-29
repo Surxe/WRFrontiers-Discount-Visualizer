@@ -2,6 +2,7 @@ import json
 import os
 import sys
 import unittest
+from datetime import date, timedelta
 
 # Add src/backend to path
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src', 'backend'))
@@ -12,6 +13,7 @@ from build_predictions import (
     _rank_pool,
     _calibrate,
     _pool_tied_odds,
+    _predicted_week,
     period_actuals,
     _grade_pool,
     BOTS_HEADLINE_MIN_HITS,
@@ -25,6 +27,39 @@ DATA_DIR = os.path.join(
 )
 PREDICTIONS_JSON = os.path.join(DATA_DIR, 'predictions.json')
 HISTORY_INDEX_JSON = os.path.join(DATA_DIR, 'predictions_history', 'index.json')
+
+
+class TestPredictedWeek(unittest.TestCase):
+    @staticmethod
+    def _manifest(latest_end, lengths):
+        """Back-to-back windows ending at latest_end; lengths are newest first."""
+        weeks, end = [], latest_end
+        for days in lengths:
+            start = end - timedelta(days=days)
+            weeks.append({"week": {
+                "start_year": start.year, "start_month": start.month, "start_day": start.day,
+                "end_year": end.year, "end_month": end.month, "end_day": end.day,
+            }})
+            end = start
+        return {"weeks": weeks}
+
+    def _predict(self, lengths):
+        w = _predicted_week(self._manifest(date(2027, 1, 12), lengths))
+        return (date(w["start_year"], w["start_month"], w["start_day"]),
+                date(w["end_year"], w["end_month"], w["end_day"]))
+
+    def test_one_long_window_does_not_stretch_the_prediction(self):
+        self.assertEqual(self._predict([14] + [7] * 10), (date(2027, 1, 12), date(2027, 1, 19)))
+
+    def test_mostly_long_windows_predict_long(self):
+        self.assertEqual(self._predict([7] + [14] * 5 + [7] * 10),
+                         (date(2027, 1, 12), date(2027, 1, 26)))
+
+    def test_tie_takes_the_shorter_length(self):
+        self.assertEqual(self._predict([14] * 4 + [7] * 4), (date(2027, 1, 12), date(2027, 1, 19)))
+
+    def test_only_recent_windows_count(self):
+        self.assertEqual(self._predict([7] * 8 + [14] * 20), (date(2027, 1, 12), date(2027, 1, 19)))
 
 
 class TestBotState(unittest.TestCase):

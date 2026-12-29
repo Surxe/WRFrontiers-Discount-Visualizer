@@ -3,7 +3,7 @@ description: Map discounts (manual pin -> exact match -> Jev) and write frontend
 
 inputs:
   target_date_range:
-    description: Target date range (e.g. "06-16 06-23"). Required with items; defaults to the event's dates with event_id.
+    description: Target date range (e.g. "06-16 06-23" or "2026-06-16 2026-06-23"). Required with items; defaults to the event's dates with event_id.
     required: false
     default: ''
   items:

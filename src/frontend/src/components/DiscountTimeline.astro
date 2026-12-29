@@ -1,5 +1,7 @@
 ---
 import { getTexturePath } from '../utils/textures.js';
+import { fetchWeeksManifest } from '../utils/weeksManifest.js';
+import { weekLengthDays } from '../utils/weekDates.js';
 
 interface Props {
 	title: string;
@@ -16,6 +18,13 @@ interface Props {
 
 const { title, timelineData, baseUrl } = Astro.props;
 let lastYear: string | null = null;
+
+// Tag for windows longer than the usual 7 days: slug -> "2 wks" / "11 days".
+const lengthTags = new Map<string, string>();
+for (const entry of fetchWeeksManifest()) {
+	const days = weekLengthDays(entry) ?? 0;
+	if (days > 7) lengthTags.set(entry.slug, days % 7 === 0 ? `${days / 7} wks` : `${days} days`);
+}
 ---
 
 {timelineData.length > 0 && (
@@ -41,6 +50,9 @@ let lastYear: string | null = null;
 								<a href={`${baseUrl}week/${week}`} class="timeline-week-link">
 									<span class="timeline-week">{monthDay}</span>
 								</a>
+								{lengthTags.has(week) && (
+									<span class="timeline-length">{lengthTags.get(week)}</span>
+								)}
 								<div class="timeline-icons">
 									{items.map(item => (
 										<a 
@@ -130,6 +142,15 @@ let lastYear: string | null = null;
 		font-weight: 600;
 		text-align: center;
 		transition: color 0.2s;
+	}
+
+	.timeline-length {
+		font-size: 0.65rem;
+		line-height: 1.2;
+		color: var(--wrf-text-muted);
+		padding: 0.05rem 0.35rem;
+		border: 1px solid var(--wrf-border);
+		border-radius: 0.25rem;
 	}
 
 	.timeline-week-link:hover .timeline-week {

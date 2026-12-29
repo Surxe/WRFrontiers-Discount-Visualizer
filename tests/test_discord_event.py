@@ -90,14 +90,14 @@ class TestEventFields(unittest.TestCase):
         self.assertEqual(announcement_to_items(text), EXPECTED_ITEMS)
 
     def test_date_range_from_fixture(self):
-        self.assertEqual(event_to_date_range(PAYLOAD["guild_scheduled_event"]), "11-10 11-17")
+        self.assertEqual(event_to_date_range(PAYLOAD["guild_scheduled_event"]), "2026-11-10 2026-11-17")
 
     def test_date_range_uses_utc(self):
         event = {
             "scheduled_start_time": "2026-12-29T01:00:00-08:00",  # 09:00Z Dec 29
             "scheduled_end_time": "2027-01-04T23:30:00-08:00",    # 07:30Z Jan 5
         }
-        self.assertEqual(event_to_date_range(event), "12-29 01-05")
+        self.assertEqual(event_to_date_range(event), "2026-12-29 2027-01-05")
 
     def test_missing_times_raise(self):
         with self.assertRaises(DiscordEventError):
@@ -128,7 +128,7 @@ class TestResolveInputs(unittest.TestCase):
         with _get_returning(PAYLOAD):
             self.assertEqual(
                 resolve_inputs("", EVENT_ID, "", self.logger),
-                (EXPECTED_ITEMS, "11-10 11-17"),
+                (EXPECTED_ITEMS, "2026-11-10 2026-11-17"),
             )
         self.logger.warning.assert_not_called()
 
@@ -150,9 +150,23 @@ class TestResolveInputs(unittest.TestCase):
         self.assertIn("Gear", self.logger.warning.call_args.args[0])
 
     def test_matching_date_range_does_not_warn(self):
-        with _get_returning(PAYLOAD):
-            resolve_inputs("", EVENT_ID, "11-10 11-17", self.logger)
+        for given in ("11-10 11-17", "2026-11-10 2026-11-17"):
+            with self.subTest(given), _get_returning(PAYLOAD):
+                _, date_range = resolve_inputs("", EVENT_ID, given, self.logger)
+                # The event's own range carries the years.
+                self.assertEqual(date_range, "2026-11-10 2026-11-17")
         self.logger.warning.assert_not_called()
+
+    def test_same_days_in_another_year_warn(self):
+        with _get_returning(PAYLOAD):
+            _, date_range = resolve_inputs("", EVENT_ID, "2025-11-10 2025-11-17", self.logger)
+        self.assertEqual(date_range, "2025-11-10 2025-11-17")
+        self.logger.warning.assert_called_once()
+
+    def test_malformed_date_range_raises(self):
+        with _get_returning(PAYLOAD):
+            with self.assertRaisesRegex(ValueError, "mm-dd"):
+                resolve_inputs("", EVENT_ID, "next week", self.logger)
 
 
 if __name__ == '__main__':

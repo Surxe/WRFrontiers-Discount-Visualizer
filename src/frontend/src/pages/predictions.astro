@@ -70,7 +70,7 @@ const shareText = shareLines.join('\n');
 		weeks={weeks}
 		currentSlug={null}
 		baseUrl={baseUrl}
-		predictedLabel={dateRange}
+		predictedWeek={predictions?.predictedWeek}
 		predictedHref={predictedHref}
 		predictedActive={true}
 	>
@@ -89,8 +89,8 @@ const shareText = shareLines.join('\n');
 			)}
 			<p class="predicted-note">
 				This is the next discount period after the most recently published one.
-				Because each week's discounts are revealed up to a week early, this
-				may be up to two weeks away.
+				Discounts are often published before they start, so that one may not
+				have begun yet.
 			</p>
 			<p class="estimate-note">
 				These are statistical estimates based on past discount patterns — not

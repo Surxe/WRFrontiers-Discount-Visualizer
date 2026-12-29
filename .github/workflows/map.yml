@@ -14,7 +14,7 @@ on:
         type: string
         default: ''
       target_date_range:
-        description: 'Target date range (e.g. "06-16 06-23"). Required with items; leave empty with event_id to use the event''s dates.'
+        description: 'Target date range (e.g. "06-16 06-23" or "2026-06-16 2026-06-23"). Required with items; leave empty with event_id to use the event''s dates.'
         required: false
         type: string
         default: ''

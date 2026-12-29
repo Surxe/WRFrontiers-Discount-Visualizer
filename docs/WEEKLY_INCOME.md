@@ -201,6 +201,10 @@ model:
 - **Matches** → Salvage (matches produce no Intel, so no Intel row)
 - **Total** → combined Salvage + Intel across both sources
   (`weeklyIncome.salvage` / `weeklyIncome.intel`)
+- **Over the N-day discount window** → shown only when the selected target week's
+  window is longer than 7 days: the weekly total x days / 7
+  (`computeWindowIncome()`, sent as `windowIncome`). Everything above it stays per
+  7 days, whatever the window's length.
 
 The panel is display-only in one direction: it reports what you *earn* per week;
 it does not currently subtract the shopping-list *cost* above it or compute a

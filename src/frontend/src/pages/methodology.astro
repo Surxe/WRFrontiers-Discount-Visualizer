@@ -101,9 +101,9 @@ const pooledPct = round1(ex?.likelihood_pct);
 				spot in the line.
 			</p>
 			<p>
-				We look back over every past week and ask a simple question: when a robot was
+				We look back over every past discount period and ask a simple question: when a robot was
 				sitting in <em>this</em> spot in the line, how often did it actually
-				get discounted? If a spot came through in, say, 24 of the last 45 weeks,
+				get discounted? If a spot came through in, say, 24 of the last 45 periods,
 				that is about a 53&percnt; chance &mdash; so that is the number we show for
 				whoever is in that spot now.
 			</p>
@@ -135,8 +135,8 @@ const pooledPct = round1(ex?.likelihood_pct);
 							(Step&nbsp;1).
 						</li>
 						<li>
-							Looking back over the last <strong>{scoredWeeks}</strong> weeks, whoever
-							sat in that <strong>{rankOrdinal}</strong> spot ended up discounted in{' '}
+							Looking back over the last <strong>{scoredWeeks}</strong> discount
+							periods, whoever sat in that <strong>{rankOrdinal}</strong> spot ended up discounted in{' '}
 							<strong>{ex.slot_hits}</strong> of them (Step&nbsp;2).
 						</li>
 						<li>
@@ -162,7 +162,7 @@ const pooledPct = round1(ex?.likelihood_pct);
 						</li>
 						<li>
 							Those spots have not paid off equally over the last{' '}
-							<strong>{scoredWeeks}</strong> weeks &mdash; whoever sat in them was
+							<strong>{scoredWeeks}</strong> discount periods &mdash; whoever sat in them was
 							discounted{' '}
 							{tieSlots.map((s, i) => (
 								<>

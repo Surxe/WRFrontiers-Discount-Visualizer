@@ -94,7 +94,7 @@ def _utc_date(value: str, field: str):
 
 
 def event_to_date_range(event: dict) -> str:
-    """The event's week as run.py's "mm-dd mm-dd" date range.
+    """The event's week as run.py's "yyyy-mm-dd yyyy-mm-dd" date range.
 
     Dates are taken in UTC. An event runs e.g. 2026-11-10T10:00Z to
     2026-11-17T09:45Z, whose UTC dates match the week's announced
@@ -102,4 +102,4 @@ def event_to_date_range(event: dict) -> str:
     """
     start = _utc_date(event.get("scheduled_start_time"), "scheduled_start_time")
     end = _utc_date(event.get("scheduled_end_time"), "scheduled_end_time")
-    return f"{start:%m-%d} {end:%m-%d}"
+    return f"{start.isoformat()} {end.isoformat()}"

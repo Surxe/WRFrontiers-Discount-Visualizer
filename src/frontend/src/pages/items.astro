@@ -21,7 +21,7 @@ const currentWeekSlug = weeksManifest && weeksManifest.length > 0 ? weeksManifes
 // Format weeks-since-last-discount for display
 const formatWeeksSince = (weeksSince: number | null) => {
 	if (weeksSince === null) return null;
-	if (weeksSince <= 0) return 'This week';
+	if (weeksSince <= 0) return 'Current';
 	return `${weeksSince} week${weeksSince !== 1 ? 's' : ''}`;
 };
 
@@ -226,7 +226,7 @@ const titanListWithFormattedWeeks = titanList.map(titan => ({
 										<span class="desktop-text">Appearance Rate</span>
 										<span class="mobile-text">App %</span>
 										<span class="tooltip-icon">?</span>
-										<span class="custom-tooltip">Portion of weeks this item was discounted on</span>
+										<span class="custom-tooltip">Portion of discount periods this item was discounted in</span>
 									</span>
 								</th>
 								<th>
@@ -334,7 +334,7 @@ const titanListWithFormattedWeeks = titanList.map(titan => ({
 									<span class="desktop-text">Appearance Rate</span>
 									<span class="mobile-text">App %</span>
 									<span class="tooltip-icon">?</span>
-									<span class="custom-tooltip">Portion of weeks this item was discounted on</span>
+									<span class="custom-tooltip">Portion of discount periods this item was discounted in</span>
 								</span>
 							</th>
 							<th>
@@ -428,7 +428,7 @@ const titanListWithFormattedWeeks = titanList.map(titan => ({
 									<span class="desktop-text">Appearance Rate</span>
 									<span class="mobile-text">App %</span>
 									<span class="tooltip-icon">?</span>
-									<span class="custom-tooltip">Portion of weeks this item was discounted on</span>
+									<span class="custom-tooltip">Portion of discount periods this item was discounted in</span>
 								</span>
 							</th>
 							<th>

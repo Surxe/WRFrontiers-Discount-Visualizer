@@ -19,7 +19,7 @@ import { fetchDiscountHistory } from '../utils/discountHistory.js';
 import { fetchPredictions } from '../utils/predictions.js';
 import { fetchPredictionSnapshot } from '../utils/predictionHistory.js';
 import { getCurrentOrLatestWeek, getNextWeek, getPreviousWeek } from '../utils/dateValidator.js';
-import { formatWeek } from '../utils/weekDates.js';
+import { formatWeek, weekLengthDays } from '../utils/weekDates.js';
 import { extractDiscountedItemsFromGrid } from '../utils/discountHistory.js';
 import { loadRarityUpgradeCosts } from '../utils/rarityUpgradeCosts.js';
 
@@ -36,8 +36,8 @@ const nextWeekHref = nextWeek
 // Predicted (not-yet-published) next week, surfaced as a "Next" link in the
 // sidebar that points at the /predictions page.
 const predictions = fetchPredictions();
-const predictedLabel = predictions?.predictedWeek?.label ?? null;
-const predictedHref = predictedLabel ? `${baseUrl}predictions` : null;
+const predictedWeek = predictions?.predictedWeek ?? null;
+const predictedHref = predictedWeek ? `${baseUrl}predictions` : null;
 // On the latest week there is no archived "next" week, so the Next button
 // points at the predicted upcoming week instead of disappearing.
 const nextNavHref = nextWeekHref ?? predictedHref;
@@ -152,6 +152,7 @@ for (const [ref, data] of Object.entries(discountHistory.modules || {})) {
 const weekList = weekEntries.map(w => ({
   slug: w.slug,
   label: formatWeek(w, 'short') || w.date_range || w.slug,
+  days: weekLengthDays(w),
 }));
 
 // --- Level discount per week: weekSlug -> {start, end} | (absent = all levels) ---
@@ -192,7 +193,7 @@ for (const w of weekEntries) {
 			baseUrl={baseUrl}
 			nextWeek={nextWeek}
 			nextWeekHref={nextWeekHref}
-			predictedLabel={predictedLabel}
+			predictedWeek={predictedWeek}
 			predictedHref={predictedHref}
 		>
 			<div class="app-content">

@@ -561,7 +561,8 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 <script is:inline define:vars={{ searchableModules, rarityUpgradeCosts, discountSchedule, levelDiscounts, weekList, currentWeekSlug }}>
   // Embed all calc data globally
   window.WRF_CALC_DATA = searchableModules;
-  window.WRF_CALC_META = { rarityUpgradeCosts, discountSchedule, levelDiscounts };
+  const windowDays = Object.fromEntries(weekList.map(w => [w.slug, w.days]));
+  window.WRF_CALC_META = { rarityUpgradeCosts, discountSchedule, levelDiscounts, windowDays };
 
   // Populate week select
   const weekSelect = document.getElementById('calc-week-select');
@@ -602,6 +603,10 @@ const baseUrl = import.meta.env.BASE_URL || '/';
   const incomeMatchesSalvageEl = document.getElementById('income-matches-salvage');
   const incomeTotalSalvageEl = document.getElementById('income-total-salvage');
   const incomeTotalIntelEl = document.getElementById('income-total-intel');
+  const incomeWindowEl = document.getElementById('income-window');
+  const incomeWindowDaysEl = document.getElementById('income-window-days');
+  const incomeWindowSalvageEl = document.getElementById('income-window-salvage');
+  const incomeWindowIntelEl = document.getElementById('income-window-intel');
 
   // --- Weekly income inputs ---
   // Hydrate from persisted store state, then push edits back to the store.
@@ -903,7 +908,7 @@ const baseUrl = import.meta.env.BASE_URL || '/';
 
   // --- Store event ---
   calculatorStore.addEventListener('change', (e) => {
-    const { shoppingList, isOpen, income, weeklyIncome } = e.detail;
+    const { shoppingList, isOpen, income, weeklyIncome, windowIncome } = e.detail;
 
     if (isOpen) {
       drawer.classList.add('is-open');
@@ -931,6 +936,12 @@ const baseUrl = import.meta.env.BASE_URL || '/';
       incomeMatchesSalvageEl.textContent = weeklyIncome.matches.salvage.toLocaleString();
       incomeTotalSalvageEl.textContent = weeklyIncome.salvage.toLocaleString();
       incomeTotalIntelEl.textContent = weeklyIncome.intel.toLocaleString();
+    }
+    incomeWindowEl.hidden = !windowIncome;
+    if (windowIncome) {
+      incomeWindowDaysEl.textContent = String(windowIncome.days);
+      incomeWindowSalvageEl.textContent = windowIncome.salvage.toLocaleString();
+      incomeWindowIntelEl.textContent = windowIncome.intel.toLocaleString();
     }
   });
 
