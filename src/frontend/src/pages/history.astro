@@ -52,23 +52,23 @@ const titanWeeks = scoreboard?.titans_scored_weeks;
 
 		{scoreboard && boardWeeks ? (
 			<section class="scoreboard">
-				<p class="scoreboard__caption">Accuracy over the last {windowWeeks} weeks</p>
+				<p class="scoreboard__caption">Accuracy over the last {windowWeeks} discount periods</p>
 				<div class="scoreboard__stats">
 					<div class="scoreboard__stat">
 						<span class="scoreboard__value">{boardRate}</span>
 						<span class="scoreboard__label">
-							of weeks, at least 2 of the top 5 predicted robots were discounted
+							of periods, at least 2 of the top 5 predicted robots were discounted
 						</span>
-						<span class="scoreboard__detail">{boardHits} of {boardWeeks} recent weeks</span>
+						<span class="scoreboard__detail">{boardHits} of {boardWeeks} recent periods</span>
 					</div>
 					{titanWeeks ? (
 						<div class="scoreboard__stat">
 							<span class="scoreboard__value">{titanRate}</span>
 							<span class="scoreboard__label">
-								of weeks, the top predicted titan was the one discounted, or no
+								of periods, the top predicted titan was the one discounted, or no
 								titan was discounted
 							</span>
-							<span class="scoreboard__detail">{titanHits} of {titanWeeks} recent weeks</span>
+							<span class="scoreboard__detail">{titanHits} of {titanWeeks} recent periods</span>
 						</div>
 					) : null}
 				</div>

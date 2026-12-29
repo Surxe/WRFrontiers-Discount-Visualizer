@@ -17,6 +17,8 @@ const MONTHS_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'S
 
 const WEEK_FIELDS = ['start_year', 'start_month', 'start_day', 'end_year', 'end_month', 'end_day'];
 
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
 /**
  * The numeric date fields of a week, or of an entry with a `week` field. Null if
  * any is missing: the backend writes full dates (week_dates.py resolves the
@@ -38,6 +40,16 @@ export function weekEndDate(week) {
   const normalized = normalizeWeek(week);
   if (!normalized) return null;
   return new Date(normalized.end_year, normalized.end_month - 1, normalized.end_day, 23, 59, 59);
+}
+
+/** Length of the week's window in days (7 for a regular one). */
+export function weekLengthDays(week) {
+  const normalized = normalizeWeek(week);
+  if (!normalized) return null;
+  // UTC, so a daylight-saving change inside the window doesn't shift the count.
+  const start = Date.UTC(normalized.start_year, normalized.start_month - 1, normalized.start_day);
+  const end = Date.UTC(normalized.end_year, normalized.end_month - 1, normalized.end_day);
+  return Math.round((end - start) / MS_PER_DAY);
 }
 
 /**

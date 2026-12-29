@@ -217,6 +217,22 @@ class CostCalculatorStore extends EventTarget {
     };
   }
 
+  /**
+   * Income over the whole target window, when that is longer than a week:
+   * weekly income x days / 7. Returns { days, salvage, intel }, or null for a
+   * regular 7-day window (weekly income already says it) or no target week.
+   */
+  computeWindowIncome() {
+    const days = window.WRF_CALC_META?.windowDays?.[this.activeWeek];
+    if (!days || days <= 7) return null;
+    const { salvage, intel } = this.computeWeeklyIncome();
+    return {
+      days,
+      salvage: Math.round(salvage * days / 7),
+      intel: Math.round(intel * days / 7),
+    };
+  }
+
   setActiveWeek(slug) {
     this.activeWeek = slug || null;
     // Reset every row's discount state to match the new week.
@@ -319,6 +335,7 @@ class CostCalculatorStore extends EventTarget {
       income: this.income,
       craftNewItems: this.craftNewItems,
       weeklyIncome: this.computeWeeklyIncome(),
+      windowIncome: this.computeWindowIncome(),
     }}));
   }
 }

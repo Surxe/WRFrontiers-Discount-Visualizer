@@ -88,6 +88,18 @@ const baseUrl = import.meta.env.BASE_URL || '/';
           </span>
         </div>
       </div>
+      <!-- Shown only when the target window is longer than a week. -->
+      <div id="income-window" class="income-window" hidden>
+        <span>Over the <span id="income-window-days"></span>-day discount window:</span>
+        <span class="income-total">
+          <img src={getCurrencyIconUrl('salvage', baseUrl)} alt="Salvage" class="header-currency-icon" />
+          <span id="income-window-salvage" class="income-total-val">0</span>
+        </span>
+        <span class="income-total">
+          <img src={getCurrencyIconUrl('intel', baseUrl)} alt="Intel" class="header-currency-icon" />
+          <span id="income-window-intel" class="income-total-val">0</span>
+        </span>
+      </div>
     </div>
   </details>
 </section>
@@ -278,6 +290,20 @@ const baseUrl = import.meta.env.BASE_URL || '/';
     margin-top: 0.9rem;
     padding-top: 0.75rem;
     border-top: 1px solid rgba(255, 255, 255, 0.05);
+  }
+
+  .income-window {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.9rem;
+    margin-top: 0.75rem;
+    font-size: 0.8rem;
+    color: var(--wrf-text-muted);
+  }
+
+  .income-window[hidden] {
+    display: none;
   }
 
   .income-group {
