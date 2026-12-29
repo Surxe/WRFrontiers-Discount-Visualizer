@@ -6,7 +6,7 @@ from datetime import date
 sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'src', 'backend'))
 
 from step2_map_items import parse_date_range
-from week_dates import format_week, normalize_week, resolve_week, week_bounds
+from week_dates import format_week, normalize_week, overlapping_weeks, resolve_week, week_bounds
 
 
 def _bounds(date_range, today=None):
@@ -64,6 +64,20 @@ class TestNormalizeWeek(unittest.TestCase):
         for start, end in (((9, 1, 2025), (9, 8, 2025)), ((12, 29, 2026), (1, 12, 2027))):
             week = resolve_week(start, end)
             self.assertEqual(normalize_week(format_week(week), today=date(2031, 6, 1)), week)
+
+
+class TestOverlappingWeeks(unittest.TestCase):
+
+    def setUp(self):
+        self.long = resolve_week((12, 29, 2026), (1, 12, 2027))
+        self.before = resolve_week((12, 22, 2026), (12, 29, 2026))
+
+    def test_window_inside_an_archived_one(self):
+        edited = resolve_week((1, 5, 2027), (1, 12, 2027))
+        self.assertEqual(overlapping_weeks(edited, [self.long, self.before]), [self.long])
+
+    def test_shared_boundary_and_same_start_do_not_overlap(self):
+        self.assertEqual(overlapping_weeks(self.long, [self.long, self.before]), [])
 
 
 if __name__ == '__main__':

@@ -157,6 +157,22 @@ def week_bounds(week: dict[str, Any]) -> tuple[date, date]:
     )
 
 
+def overlapping_weeks(week: dict[str, Any], others: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The weeks in ``others`` that share days with ``week``.
+
+    A shared boundary day is not an overlap (each window starts on the day the
+    previous one ends), and neither is a window with the same start: that is the
+    same week being re-archived.
+    """
+    start, end = week_bounds(week)
+    result = []
+    for other in others:
+        other_start, other_end = week_bounds(other)
+        if other_start != start and other_start < end and start < other_end:
+            result.append(other)
+    return result
+
+
 def week_slug(week: dict[str, Any]) -> str:
     normalized = normalize_week(week)
     return f"{normalized['start_year']:04d}-{normalized['start_month']:02d}-{normalized['start_day']:02d}"

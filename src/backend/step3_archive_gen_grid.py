@@ -13,7 +13,7 @@ from config import (
     REVERSE_LOOKUP_OUTPUT,
     STANDALONE_MODULE_GROUPS,
 )
-from week_dates import format_week, normalize_week, week_slug, week_sort_key
+from week_dates import format_week, normalize_week, overlapping_weeks, week_slug, week_sort_key
 import grid_generator
 from build_reverse_lookup import build_reverse_lookup
 from build_predictions import build_predictions, build_prediction_history
@@ -190,6 +190,12 @@ def process_discount():
         w for w in manifest_data["weeks"]
         if w.get("slug") != slug and w.get("file") != grid_manifest_path
     ]
+
+    # Not an error: WRF may really have changed the dates. But if it edited a
+    # published window, the old entry has to be removed by hand.
+    for other in overlapping_weeks(week, [w["week"] for w in manifest_data["weeks"]]):
+        print(f"  [WARN] Week '{display_name}' overlaps the archived week "
+              f"'{format_week(other, 'long')}'. If it replaces that week, delete the old one.")
 
     # Add the new week entry
     entry = {
