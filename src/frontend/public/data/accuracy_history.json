@@ -163,7 +163,7 @@
   },
   {
     "predicted_week": "2027-01-12",
-    "generated_at": "2026-12-28T17:44:34.652726+00:00",
+    "generated_at": "2026-12-28T20:54:56.078687-06:00",
     "bots_precision": 0.3903,
     "bots_at_least_one_top3": 0.7903,
     "bots_scored_weeks": 62,

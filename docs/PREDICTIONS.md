@@ -41,8 +41,11 @@ Predicts the most likely bot and titan discounts for the upcoming period, on the
 - **Titans** are discounted in a minority of weeks, so their odds are framed
   conditionally ("odds of the next titan discount being this titan"), with a note
   on how often no titan is discounted at all.
-- **Predicted week** is the period after the most recent one (same length); it is
-  never labeled "next" since it is revealed up to a week early.
+- **Predicted week** is the period after the most recent one. It starts when that
+  one ends and takes the most common length of the latest
+  `PREDICTED_LENGTH_WINDOW` (8) periods, the shorter one on a tie, so a single
+  two-week window does not stretch it. It is never labeled "next" since the most
+  recent period is itself often published before it starts.
 
 ## Per-week history (the `/history` page)
 

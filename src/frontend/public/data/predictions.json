@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T17:44:34.652726+00:00",
+  "generated_at": "2026-12-28T20:54:56.078687-06:00",
   "method": "historical discount rate by wait (since discount or release); position-calibrated odds",
   "predictedWeek": {
     "start_year": 2027,
@@ -7,9 +7,9 @@
     "start_day": 12,
     "end_year": 2027,
     "end_month": 1,
-    "end_day": 26,
+    "end_day": 19,
     "slug": "2027-01-12",
-    "label": "January 12 - 26 (2027)"
+    "label": "January 12 - 19 (2027)"
   },
   "bots": [
     {
